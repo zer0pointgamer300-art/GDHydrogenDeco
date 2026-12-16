@@ -1,0 +1,10 @@
+{
+  "geode": "6.1.0",
+  "gd": { "android": "2.2091", "win": "2.2091" },
+  "id": "com.hydrogendeco.editor",
+  "version": "1.0.0",
+  "name": "HydrogenDeco",
+  "developer": "zer0pointgamer300-art",
+  "description": "LLM-assisted decoration and visual critique for the Geometry Dash level editor.",
+  "resources": { "files": ["resources/gd22_object_catalog.json", "resources/NOTICE.txt"] }
+}

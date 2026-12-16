@@ -1,0 +1,7 @@
+/build*/
+/out/
+.cache/
+.vscode/
+.idea/
+*.geode
+compile_commands.json

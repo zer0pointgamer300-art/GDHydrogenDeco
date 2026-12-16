@@ -1,0 +1,4 @@
+#pragma once
+namespace hydrogen {
+inline constexpr char approvedCatalog[] = R"GD(@HYDROGEN_CATALOG@)GD";
+}

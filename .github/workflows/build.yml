@@ -1,0 +1,53 @@
+name: HydrogenDeco
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build-tests -DHYDROGEN_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-tests --parallel 2
+      - run: ctest --test-dir build-tests --output-on-failure
+
+  build:
+    needs: tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Android64
+            os: ubuntu-latest
+            binary: android64.so
+          - target: Win64
+            os: windows-latest
+            binary: dll
+    name: Package ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: geode-sdk/build-geode-mod@main
+        id: geode
+        with:
+          target: ${{ matrix.target }}
+          sdk: given
+          cli: v4.0.2
+          bindings-ref: ba5b675a44e323bd0652638df7704bdabe560cb3
+          android-ndk-version: 29.0.14206865
+      - name: Check package contents
+        run: python tests/package.py "${{ steps.geode.outputs.build-output }}" ${{ matrix.binary }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HydrogenDeco-${{ matrix.target }}
+          path: ${{ steps.geode.outputs.build-output }}/*.geode
+          if-no-files-found: error
